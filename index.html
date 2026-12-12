@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanner Rowlett</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+  <aside>
+    <img src="photo.jpg" alt="Tanner Rowlett" width="220" height="220">
+    <h1>Tanner Rowlett</h1>
+    <p>
+      PhD Student, Computer Science<br>
+      <a href="https://futures.cs.utah.edu/">FuTURES<sup>3</sup> Lab</a><br>
+      <a href="https://www.cs.utah.edu/">University of Utah</a>
+    </p>
+    <ul>
+      <li><a href="mailto:tanner.rowlett@utah.edu">tanner.rowlett@utah.edu</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://github.com/Trowlett0">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/tannerrowlett/">LinkedIn</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section id="about">
+      <h2>Hello, I'm Tanner!</h2>
+      <p>
+        I'm a Computer Science PhD student at the University of Utah, and I believe fuzzing
+        GUIs shouldn't be harder than fuzzing files. My research interests include grey-box
+        fuzzing, desktop GUI fuzzing, and the toolkits behind those GUIs (Qt, GTK, XOrg).
+      </p>
+      <p>
+        Right now I'm working on optimizing GUI fuzzing, building on my
+        <a href="TannerThesis.pdf">bachelor's thesis</a>.
+      </p>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <!-- To add a paper, copy this <article> block and place it above the older ones. -->
+      <article>
+        <h3>GUIFuzz++: Unleashing Grey-box Fuzzing on Desktop Graphical User Interfacing Applications</h3>
+        <p>Dillon Otto, <strong>Tanner Rowlett</strong>, Stefan Nagy</p>
+        <p>40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)</p>
+        <p class="links">
+          <a href="https://futures.cs.utah.edu/papers/25ASE.pdf">PDF</a>
+          <a href="https://doi.org/10.1109/ASE63991.2025.00098">DOI</a>
+          <a href="https://futures.cs.utah.edu/papers/25ASE_slides.pdf">Slides</a>
+          <a href="https://futures.cs.utah.edu/papers/25ASE_poster.pdf">Poster</a>
+          <a href="https://github.com/FuturesLab/GUIFuzzPlusPlus">Code</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>Desktop applications represent one of today’s largest software ecosystems, accounting for over 96% of workplace computing and supporting essential operations across critical sectors such as healthcare, commerce, industry, and government. Though modern software is increasingly being vetted through fuzzing—an automated testing technique for large-scale bug discovery—a major component of desktop applications remains universally under-vetted: the Graphical User Interface (GUI). Existing desktop-based fuzzers like AFL++ and libFuzzer are limited to non-GUI interfaces (e.g., file- or buffer-based inputs), rendering them wholly incompatible with GUIs. Conversely, mobile app GUI fuzzers like Android’s Monkey and iOS’s XCMonkey rely on platform-specific SDKs and event-handling, rendering them fundamentally unportable to the broader, more complex landscape of desktop software. For these reasons, desktop GUI code remains largely under-tested, burdening users with numerous GUI-induced errors that should, in principle, be just as discoverable as any other well-fuzzed class of software bugs. This paper introduces GUIFuzz++: the first general-purpose fuzzer for desktop GUI software. Unlike desktop fuzzers that randomly mutate file- or buffer-based inputs, GUIFuzz++ exclusively targets GUI interactions—clicks, scrolls, key presses, window navigation, and more—to uncover complex event sequences triggering GUI-induced program errors. Central to our approach is a novel GUI Interaction Interpreter: a middle-layer translating fuzzer-generated random inputs into distinct GUI operations, enabling successful non-GUI fuzzers like AFL++ to be easily ported to testing GUIs. Beyond supporting today’s most popular GUI development frameworks like QT, GTK, and Xorg, we introduce a suite of enhancements capitalizing on ubiquitous Software Accessibility Technologies, significantly boosting GUI fuzzing precision as well as GUI bug-finding effectiveness. We integrate GUIFuzz++ as a prototype atop state-of-the-art GUI-agnostic fuzzer AFL++, and perform a large-scale ablation study of its fundamental components and enhancements. In an evaluation across 12 popular, real-world GUI applications, GUIFuzz++ uncovers 23 previously-unknown GUI-induced bugs— with 14 thus far confirmed or fixed by developers.</p>
+        </details>
+        <details>
+          <summary>BibTeX</summary>
+<pre>@inproceedings{otto:guifuzzplusplus,
+  title     = {{GUIFuzz++}: Unleashing Grey-box Fuzzing on Desktop Graphical User Interfacing Applications},
+  author    = {Dillon Otto and Tanner Rowlett and Stefan Nagy},
+  booktitle = {IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  year      = {2025},
+  pages     = {1132--1142},
+  doi       = {10.1109/ASE63991.2025.00098}
+}</pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="thesis">
+      <h2>Thesis</h2>
+      <article>
+        <h3>Benchmarking, Maintenance, and the Future of GUIFuzz++</h3>
+        <p>Bachelor's thesis, University of Utah, December 2025</p>
+        <p class="links"><a href="TannerThesis.pdf">PDF</a></p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article>
+        <h3><a href="https://github.com/FuturesLab/GUIFuzzPlusPlus">GUIFuzz++</a></h3>
+        <ul>
+          <li>Coverage-guided fuzzing framework targeting desktop GUI applications</li>
+          <li>Uses accessibility interfaces to discover and execute GUI actions automatically</li>
+          <li>Implemented "heartbeat" instrumentation in C to automate crash detection and performance data collection</li>
+        </ul>
+      </article>
+      <article>
+        <h3><a href="https://github.com/AFLplusplus/AFLplusplus/pull/2566">GUIFuzz++ on AFL++</a></h3>
+        <ul>
+          <li>Extended the official AFL++ repository to support GUIFuzz++</li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
