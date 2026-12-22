@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tanner Rowlett</title>
+  <title>Tanner Rowlett | Computer Science PhD Student</title>
+  <meta name="description" content="Tanner Rowlett is a Computer Science PhD student at the University of Utah researching software security, fuzzing, and automated software testing.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Tanner Rowlett | Computer Science PhD Student">
+  <meta property="og:description" content="Computer Science PhD student at the University of Utah researching software security, fuzzing, and automated software testing.">
+  <meta property="og:url" content="https://trowlett0.github.io/">
+  <meta property="og:image" content="https://trowlett0.github.io/photo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -22,6 +30,7 @@
     <ul>
       <li><a href="mailto:tanner.rowlett@utah.edu">tanner.rowlett@utah.edu</a></li>
       <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=D-9bCBIAAAAJ&amp;hl=en">Google Scholar</a></li>
       <li><a href="https://github.com/Trowlett0">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/tannerrowlett/">LinkedIn</a></li>
     </ul>
@@ -32,21 +41,47 @@
     <section id="about">
       <h2>Hello, I'm Tanner!</h2>
       <p>
-        I'm a Computer Science PhD student at the University of Utah, and I believe fuzzing
-        GUIs shouldn't be harder than fuzzing files. My research interests include grey-box
-        fuzzing, desktop GUI fuzzing, and the toolkits behind those GUIs (Qt, GTK, XOrg).
+        I'm a second-year Computer Science PhD student at the University of Utah, advised by
+        <a href="https://users.cs.utah.edu/~snagy/">Stefan Nagy</a> in the
+        <a href="https://futures.cs.utah.edu/">FuTURES<sup>3</sup> Lab</a>. My research
+        interests include software security, grey-box fuzzing, GUI fuzzing, automated software
+        testing, and dynamic program analysis.
       </p>
       <p>
-        Right now I'm working on optimizing GUI fuzzing, building on my
-        <a href="TannerThesis.pdf">bachelor's thesis</a>.
+        I believe fuzzing GUIs shouldn't be harder than fuzzing files. Desktop GUI applications
+        are slow and unpredictable to test: every input has to be rendered, events arrive
+        nondeterministically, and each toolkit (Qt, GTK, Xorg) handles them differently. My
+        current research focuses on improving the efficiency, scalability, and reliability of
+        fuzzing these applications, by reducing GUI execution overhead, speeding up test case
+        execution, and taming nondeterminism so that coverage-guided fuzzers can find bugs in
+        GUIs as effectively as they do in file parsers.
       </p>
+      <p>
+        This builds on my earlier work co-developing <a href="#guifuzz">GUIFuzz++</a>, the first
+        general-purpose grey-box fuzzer for desktop GUI software, and on my
+        <a href="TannerThesis.pdf">bachelor's thesis</a>, which measured how much graphical
+        rendering limits GUI fuzzing throughput. Outside of research, I've also been a teaching
+        assistant for the University of Utah's <a href="#teaching">Applied Software Security
+        Testing</a> course.
+      </p>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <!-- Newest first; keep roughly the 4-5 most recent entries. -->
+      <ul class="news">
+        <li><strong>May 2026:</strong> Began working as a Graduate Research Assistant in the FuTURES<sup>3</sup> Lab.</li>
+        <li><strong>January 2026:</strong> Started my PhD in Computer Science at the University of Utah.</li>
+        <li><strong>December 2025:</strong> Completed my bachelor's degree in Computer Science.</li>
+        <li><strong>November 2025:</strong> <a href="#guifuzz">GUIFuzz++</a> was published at ASE 2025.</li>
+      </ul>
     </section>
 
     <section id="publications">
       <h2>Publications</h2>
 
       <!-- To add a paper, copy this <article> block and place it above the older ones. -->
-      <article>
+      <article id="guifuzz">
         <h3>GUIFuzz++: Unleashing Grey-box Fuzzing on Desktop Graphical User Interfacing Applications</h3>
         <p>Dillon Otto, <strong>Tanner Rowlett</strong>, Stefan Nagy</p>
         <p>40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)</p>
@@ -80,25 +115,56 @@
       <article>
         <h3>Benchmarking, Maintenance, and the Future of GUIFuzz++</h3>
         <p>Bachelor's thesis, University of Utah, December 2025</p>
+        <p class="summary">
+          Documents the engineering behind GUIFuzz++'s evaluation: the reproducible VM benchmarking
+          environment, deterministic startup, automated recovery for long-running campaigns, and its
+          new upstream AFL++ integration. It also presents profiling data quantifying how graphical
+          rendering overhead limits GUI fuzzing throughput, motivating future work on reducing it.
+        </p>
         <p class="links"><a href="TannerThesis.pdf">PDF</a></p>
       </article>
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Projects and Open-Source Contributions</h2>
       <article>
         <h3><a href="https://github.com/FuturesLab/GUIFuzzPlusPlus">GUIFuzz++</a></h3>
+        <p>
+          A coverage-guided fuzzing framework for automatically discovering bugs in desktop GUI
+          applications. In our evaluation, GUIFuzz++ discovered 23 previously unknown bugs across
+          12 applications, with 14 confirmed or fixed by developers at publication.
+        </p>
+        <p class="label">My contributions:</p>
         <ul>
-          <li>Coverage-guided fuzzing framework targeting desktop GUI applications</li>
-          <li>Uses accessibility interfaces to discover and execute GUI actions automatically</li>
-          <li>Implemented "heartbeat" instrumentation in C to automate crash detection and performance data collection</li>
+          <li>Crash detection and performance instrumentation</li>
+          <li>Maintenance and benchmarking infrastructure</li>
+          <li>Experimental evaluation</li>
         </ul>
+        <p class="links"><a href="https://github.com/FuturesLab/GUIFuzzPlusPlus">Source Code</a></p>
       </article>
       <article>
-        <h3><a href="https://github.com/AFLplusplus/AFLplusplus/pull/2566">GUIFuzz++ on AFL++</a></h3>
-        <ul>
-          <li>Extended the official AFL++ repository to support GUIFuzz++</li>
-        </ul>
+        <h3>AFL++ Upstream Contributions</h3>
+        <p>
+          Extended <a href="https://github.com/AFLplusplus/AFLplusplus">AFL++</a> to support GUIFuzz++,
+          improving initialization, error handling, and compatibility across Linux distributions.
+        </p>
+        <p class="links">
+          <a href="https://github.com/AFLplusplus/AFLplusplus/pull/2566">Merged PR #2566</a>
+          <a href="https://github.com/AFLplusplus/AFLplusplus/pull/2573">Merged PR #2573</a>
+        </p>
+      </article>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <article>
+        <h3>Teaching Assistant, CS 5493/6493: Applied Software Security Testing</h3>
+        <p>University of Utah, Spring 2026</p>
+        <p class="summary">
+          Assisted undergraduate and graduate students with fuzzing, automated vulnerability
+          discovery, and testing real-world software using tools such as AFL++ and AddressSanitizer.
+        </p>
+        <p class="links"><a href="https://users.cs.utah.edu/~snagy/courses/cs5493/">Course website</a></p>
       </article>
     </section>
 
